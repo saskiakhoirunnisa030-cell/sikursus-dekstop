@@ -43,7 +43,7 @@ public class FormPeserta extends JFrame {
 
     // Bagian tengah: Lilac Mist
     private final Color warnaLatar =
-            new Color(230, 230, 250);
+            new Color(245, 238, 245);
 
     // Tombol Simpan: Powder Blue
     private final Color warnaSimpan =

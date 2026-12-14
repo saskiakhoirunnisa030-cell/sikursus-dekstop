@@ -22,7 +22,7 @@ public abstract class ModulFrame extends JFrame {
         lbl.setFont(new Font("SansSerif", Font.BOLD, 20));
         lbl.setForeground(new Color(65, 75, 95));
         JPanel p = new JPanel(new BorderLayout());
-        p.setBackground(new Color(230, 230, 250));
+        p.setBackground(new Color(245, 238, 245));
         p.add(lbl, BorderLayout.CENTER);
         setContentPane(p);
         setSize(520, 340);

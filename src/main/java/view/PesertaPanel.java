@@ -37,7 +37,7 @@ import model.Peserta;
 /** Isi form Master Data Peserta: form input + tabel data + CRUD. */
 public class PesertaPanel extends JPanel {
 
-    private static final Color MAROON = new Color(128, 0, 64);
+    private static final Color MAROON = new Color(136, 14, 79);
     private static final String[] KOLOM = {"NIM", "Nama", "JK", "Prodi", "No HP", "Email"};
 
     private final PesertaCrudDAO dao = new PesertaCrudDAO();

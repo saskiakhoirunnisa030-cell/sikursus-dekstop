@@ -253,6 +253,7 @@ public class MasterPeserta extends JFrame {
         panelUtama.add(panelBawah, BorderLayout.SOUTH);
 
         setContentPane(panelUtama);
+        loadDataTabel("");
     }
 
     private void setupButton(JButton btn, Color bg, Color fg, int width, int height) {
@@ -306,29 +307,13 @@ public class MasterPeserta extends JFrame {
 
     private void loadDataTabel(String keyword) {
         tableModel.setRowCount(0);
-        // Aktifkan blok ini jika method getAll() / search() sudah ditambahkan di PesertaDAO
-        /*
-        PesertaDAO dao = new PesertaDAO();
         try {
-            List<Peserta> listPeserta = (keyword == null || keyword.trim().isEmpty())
-                    ? dao.getAll()
-                    : dao.search(keyword);
-            if (listPeserta != null) {
-                for (Peserta p : listPeserta) {
-                    tableModel.addRow(new Object[]{
-                        p.getNim(),
-                        p.getNama(),
-                        p.getJenisKelamin(),
-                        p.getProdi(),
-                        p.getNoHp(),
-                        p.getEmail()
-                    });
-                }
+            for (String[] baris : new dao.PesertaCrudDAO().search(keyword)) {
+                tableModel.addRow(baris);
             }
-        } catch (Exception e) {
-            System.out.println("Info Load Tabel: " + e.getMessage());
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Gagal memuat data:\n" + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
         }
-        */
     }
 
     private void prosesCariData() {
@@ -373,7 +358,8 @@ public class MasterPeserta extends JFrame {
         }
 
         // Sesuai konstruktor Peserta: (int id, String nama, String noHp, String nim, String prodi, String jenisKelamin, String email)
-        Peserta peserta = new Peserta(0, nama, noHp, nim, prodi, jk, email);
+        Peserta peserta = buatPeserta(nim, nama, noHp, prodi, jk, email);
+        if (peserta == null) return;
         PesertaDAO dao = new PesertaDAO();
         try {
             boolean berhasil = dao.insert(peserta);
@@ -396,7 +382,30 @@ public class MasterPeserta extends JFrame {
             JOptionPane.showMessageDialog(this, "Pilih data dari tabel terlebih dahulu untuk diubah!", "Validasi", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        JOptionPane.showMessageDialog(this, "Tambahkan method update() di PesertaDAO jika ingin mengaktifkan ubah.", "Informasi", JOptionPane.INFORMATION_MESSAGE);
+        Peserta peserta = buatPeserta(nim, txtNama.getText().trim(), txtNoHp.getText().trim(),
+                txtProdi.getText().trim(), getJenisKelamin(), txtEmail.getText().trim());
+        if (peserta == null) return;
+        try {
+            if (new dao.PesertaCrudDAO().update(nim, peserta)) {
+                JOptionPane.showMessageDialog(this, "Data peserta berhasil diubah.");
+                clearForm();
+                loadDataTabel("");
+            } else {
+                JOptionPane.showMessageDialog(this, "NIM tidak ditemukan. Pilih data dari tabel.");
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Gagal mengubah data:\n" + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private Peserta buatPeserta(String nim, String nama, String noHp, String prodi, String jk, String email) {
+        try {
+            return new Peserta(0, nama, noHp, nim, prodi, jk, email);
+        } catch (IllegalArgumentException e) {
+            String pesan = e.getMessage().contains("HP") ? "Nomor HP harus 8-20 karakter (angka, +, -, spasi)." : e.getMessage();
+            JOptionPane.showMessageDialog(this, pesan, "Validasi", JOptionPane.WARNING_MESSAGE);
+            return null;
+        }
     }
 
     private void btnHapusActionPerformed() {
@@ -408,9 +417,18 @@ public class MasterPeserta extends JFrame {
 
         int konfirmasi = JOptionPane.showConfirmDialog(this, "Apakah Anda yakin ingin menghapus peserta dengan NIM: " + nim + "?", "Konfirmasi Hapus", JOptionPane.YES_NO_OPTION);
         if (konfirmasi == JOptionPane.YES_OPTION) {
-            JOptionPane.showMessageDialog(this, "Tambahkan method delete() di PesertaDAO jika ingin mengaktifkan hapus.", "Informasi", JOptionPane.INFORMATION_MESSAGE);
-            clearForm();
-            loadDataTabel("");
+            try {
+                if (new dao.PesertaCrudDAO().deleteByNim(nim)) {
+                    JOptionPane.showMessageDialog(this, "Data peserta berhasil dihapus.");
+                    clearForm();
+                    loadDataTabel("");
+                } else {
+                    JOptionPane.showMessageDialog(this, "NIM tidak ditemukan.");
+                }
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(this, "Gagal menghapus (peserta mungkin masih punya pendaftaran):\n" + e.getMessage(),
+                        "Database Error", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }
 

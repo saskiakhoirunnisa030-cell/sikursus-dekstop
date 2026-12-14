@@ -31,12 +31,12 @@ import report.ReportService;
 public class PembayaranFrame extends JFrame {
 
     // Palet warna (selaras dengan DashboardFrame & LoginFrame)
-    private static final Color COLOR_PLUM_DARK = new Color(74, 24, 92);
-    private static final Color COLOR_PLUM_MID = new Color(112, 48, 140);
-    private static final Color COLOR_MAROON_ACCENT = new Color(122, 20, 56);
-    private static final Color COLOR_BG_SOFT_PURPLE = new Color(244, 239, 250);
-    private static final Color COLOR_BORDER_PURPLE = new Color(196, 178, 214);
-    private static final Color COLOR_TEXT_MUTED = new Color(102, 88, 118);
+    private static final Color COLOR_PLUM_DARK = new Color(136, 14, 79);
+    private static final Color COLOR_PLUM_MID = new Color(173, 20, 87);
+    private static final Color COLOR_MAROON_ACCENT = new Color(136, 14, 79);
+    private static final Color COLOR_BG_SOFT_PURPLE = new Color(245, 238, 245);
+    private static final Color COLOR_BORDER_PURPLE = new Color(216, 180, 200);
+    private static final Color COLOR_TEXT_MUTED = new Color(110, 90, 105);
 
     private static final String[] METODE = {"TUNAI", "TRANSFER", "QRIS"};
     private static final String[] STATUS = {"MENUNGGU", "LUNAS", "BATAL"};
